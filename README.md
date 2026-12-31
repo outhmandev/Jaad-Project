@@ -10,7 +10,7 @@ Présentation 3D interactive d'un immeuble de 12 appartements (54 et 59 m²) ave
 
 Ouvrir `index.html` dans un navigateur récent. Une connexion internet est nécessaire (Three.js et la police sont chargés en ligne).
 
-Pendant la présentation : flèches gauche et droite pour changer de scène, espace pour la pause, Échap pour quitter.
+Pendant la présentation : flèches gauche et droite pour changer de scène, espace pour la pause, Échap pour quitter. Sur téléphone, balayer vers la gauche ou la droite.
 
 ## Mettre en ligne avec Vercel
 

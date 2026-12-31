@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Immeuble R+3 en 3D</title>
 <meta name="claude:search" content="Présentation 3D interactive d'un immeuble R+3 de 12 appartements avec commerces au rez-de-chaussée. Une présentation guidée avec légendes montre le quartier, la façade et la terrasse ; on tourne autour du bâtiment, on choisit un appartement et on voit son plan coté, de jour ou de nuit. Interactive real-estate 3D viewer, apartment picker, property configurator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&display=swap">
@@ -108,7 +108,7 @@ body.quartier #pick{display:none}body.quartier #near{display:block}
 <div id="veil"></div>
 <section id="cap" aria-live="polite"><h2 id="capT"></h2><p id="capP"></p><div id="bars"></div><nav aria-label="Présentation"><button id="prev">Précédent</button><button id="play">Pause</button><button id="next">Suivant</button><button id="quit">Quitter</button></nav></section>
 <section id="intro"><h2 id="pTitle">Immeuble R+3</h2><p class="sub" id="pSub">Ouislane, Meknès</p>
-<dl><div><dt>appartements</dt><dd>12</dd></div><div><dt>surfaces</dt><dd>54 et 59 m²</dd></div><div><dt>chambres par logement</dt><dd>2</dd></div><div><dt>rez-de-chaussée</dt><dd>Commerces</dd></div></dl>
+<dl><div><dt>appartements</dt><dd>12</dd></div><div><dt>surfaces</dt><dd>54 et 59 m²</dd></div><div><dt>chambres chacun</dt><dd>2</dd></div><div><dt>rez-de-chaussée</dt><dd>Commerces</dd></div></dl>
 <div class="cta"><button id="go">Lancer la présentation</button><button id="free">Explorer librement</button><a id="tel" hidden></a></div></section>
 <div id="dock">
   <div id="pick"></div><div id="near"></div>
@@ -122,6 +122,57 @@ body.quartier #pick{display:none}body.quartier #near{display:block}
   <div class="act"><button id="inside">Intérieur</button><button id="copy">Copier la fiche</button></div></div>
 </section>
 
+<style>
+/* ───────── adaptation téléphone, paysage, ordinateur, grand écran ───────── */
+html,body{overscroll-behavior:none}body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
+ --t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+#close{font-size:32px}
+header{top:calc(16px + var(--t));left:calc(16px + var(--l));right:calc(16px + var(--r));z-index:2}
+#dock{padding-bottom:calc(16px + var(--b));padding-left:calc(16px + var(--l));padding-right:calc(16px + var(--r));z-index:2}#card{z-index:3}
+#cap,#intro{z-index:4;padding-bottom:calc(clamp(16px,3vw,36px) + var(--b));padding-left:calc(clamp(20px,5vw,64px) + var(--l));padding-right:calc(clamp(20px,5vw,64px) + var(--r))}
+#hTitle,#hSub,.tools button,#views button,#listB{white-space:nowrap}
+button{transition:background-color .15s,transform .12s}button:active{transform:scale(.97)}
+@media(hover:hover){.tools button:hover,#views button:not([aria-pressed=true]):hover,.row button:not([aria-pressed=true]):hover,.act button:hover{background:var(--line)}#cap nav button:hover,#intro #free:hover{background:rgba(255,255,255,.3)}#listB:hover{filter:brightness(1.12)}}
+/* téléphone debout */
+@media(max-width:760px) and (min-height:501px){
+ header{top:calc(10px + var(--t));left:10px;right:10px;gap:8px;align-items:stretch}
+ header>div:first-child{padding:7px 12px;border-radius:14px}#hTitle{font-size:17px}#hSub{font-size:13px;margin-top:1px}
+ .tools{gap:6px}.tools button{padding:0 12px;border-radius:14px}
+ #dock{padding:0 10px calc(10px + var(--b));gap:8px}
+ #bar{flex-direction:column;width:100%}#listB{min-height:48px;font-size:16px;order:-1}.open #listB{display:none}
+ #views{justify-content:space-between;padding:4px}#views button{flex:1 0 auto;padding:0 5px;font-size:13px;border-radius:12px;letter-spacing:-.01em}
+ #pick{width:100%}
+ #card{left:10px;right:10px;bottom:calc(72px + var(--b));border-radius:20px}
+ #intro h2{font-size:44px}#intro dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin:18px 0 22px}#intro dd{font-size:23px}
+ #intro .cta{display:grid;gap:8px}#intro .cta button{width:100%;font-size:17px}
+ #intro{background:linear-gradient(to top,rgba(24,14,10,.93),rgba(24,14,10,.72) 42%,rgba(24,14,10,0) 68%)}
+ #cap{padding-top:70px}#cap nav{display:grid;grid-template-columns:repeat(4,1fr)}#cap nav button{padding:0;min-height:48px}#cap nav button:last-child{margin:0}
+}
+/* lieux proches en bandeau sur petits écrans : la carte reste visible */
+@media(max-width:760px),(max-height:500px){
+ #near{width:100%;max-height:none;padding:10px 0 8px;overflow:hidden}#near h2{font-size:15px;padding:0 14px}
+ #near ul{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 14px;margin-top:6px}#near li{flex:none;display:block;border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;font-size:13px;line-height:1.3}#near li span,#near li b{display:block;white-space:nowrap}#near b{font-size:15px}
+ #near .note{margin:6px 0 0;padding:0 14px;line-height:1.3}
+}
+/* téléphone couché */
+@media(max-height:500px){
+ header{top:calc(8px + var(--t))}header>div:first-child{padding:6px 12px;border-radius:12px}#hTitle{font-size:16px}#hSub{display:none}
+ .tools button{min-height:44px;padding:0 12px;border-radius:12px}#full{display:none}.open .tools{display:none}
+ #dock{padding-bottom:calc(8px + var(--b));gap:6px}#bar{flex-direction:row}#views{padding:3px}#views button{padding:0 11px}
+ body #pick,body #near{position:static}body #pick{align-self:flex-start;padding:8px;width:330px}.row button{min-height:44px;font-size:14px}.row+.row{margin-top:4px}.head{display:none}
+ body.open #pick{display:none}body.open #dock{align-items:flex-start}
+ body #card{left:auto;right:calc(10px + var(--r));top:calc(8px + var(--t));bottom:calc(8px + var(--b));width:min(390px,48vw);height:auto;max-height:none;padding:12px;display:grid;grid-template-columns:1fr 46%;column-gap:10px;align-content:start}body #card[hidden]{display:none}
+ body #card .top{grid-column:1/-1}#card h2{font-size:18px}body #card svg{grid-area:2/2/6/3;height:calc(100vh - 100px);max-height:260px;margin:0}.big{font-size:28px;margin:4px 0 2px}#cInfo{font-size:13px!important;line-height:1.35}.act{grid-template-columns:1fr!important;margin-top:8px}
+ body.open #views{max-width:calc(52vw - 185px)}
+ #intro h2{font-size:38px}#intro .sub{font-size:16px;margin-top:4px}#intro dl{margin:10px 0 12px;gap:6px 26px;display:flex}#intro dd{font-size:20px}#intro dt{font-size:13px}#intro .cta{display:flex}#intro .cta button{width:auto;min-height:46px;font-size:15px}
+ #cap{padding-top:40px}#cap h2{font-size:24px}#cap p{font-size:15px;min-height:0;margin-top:4px;max-width:80ch}#bars{margin-top:8px}#cap nav{display:flex;margin-top:8px}
+}
+/* ordinateur */
+@media(min-width:761px) and (min-height:501px){#near{max-height:calc(100vh - 190px)}.tools button{border-radius:14px}#cap h2{max-width:16ch}#cap p{min-height:0}}
+/* grand écran, vidéoprojecteur, télévision */
+@media(min-width:1700px) and (min-height:850px){header,#dock,#card,#cap,#intro,#tags span{zoom:1.25}#tags span{zoom:1.15}#card{max-height:calc(80vh - 176px)}#near{max-height:calc(80vh - 190px)}#card svg{height:300px}}
+@media(min-width:2400px) and (min-height:1200px){header,#dock,#card,#cap,#intro{zoom:1.7}#card{max-height:calc(58vh - 176px)}#near{max-height:calc(58vh - 190px)}}
+</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as T from 'three';
@@ -457,7 +508,7 @@ const ctl=new OrbitControls(cam,$('gl'));Object.assign(ctl,{enableDamping:true,d
 ctl.addEventListener('change',()=>dirty=true);
 const V=(...a)=>new T.Vector3(...a);
 // [nom, position, cible, élargir sur écran étroit]
-const VIEWS=[['Ensemble',V(-30,30,-44),V(0,6,0),.9],['Quartier',V(-45,105,-150),V(22,0,-8),.5],['Rue',V(20,2,-25.6),V(0,7.4,-10),.35],['Façade',V(0,13,-46),V(0,7.7,0),.3],['Arrière',V(17,42,46),V(0,6,9),.75],['Terrasse',V(-15,30,-24),V(0,14.5,-1),.9]];
+const VIEWS=[['Ensemble',V(-30,30,-44),V(0,6,0),.9],['Quartier',V(-45,105,-150),V(innerWidth<=760?6:16,0,-8),.5],['Rue',V(20,2,-25.6),V(0,7.4,-10),.35],['Façade',V(0,13,-46),V(0,7.7,0),.3],['Arrière',V(17,42,46),V(0,6,9),.75],['Toit',V(-15,30,-24),V(0,14.5,-1),.9]];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let tw=null,shift=[0,0],shiftTo=[0,0];
 function fly(p,t,wide=1){const a=innerWidth/innerHeight,s=1+(Math.max(1,1.05/a)-1)*wide*.85,o=p.clone().sub(t).multiplyScalar(s);
@@ -472,8 +523,11 @@ function mark(){const a=night?'#ffc56b':'#2f3fd0';for(const u of Object.values(u
    $('u'+u.id)?.setAttribute('aria-pressed',u.id===sel)}dirty=true}
 function cutaway(){const f=inside?units[sel].f:99;const vf=visit>=0?units[sel].f:0;levels.forEach((l,i)=>{l.L.visible=vf?i===vf||i===vf+1:i<=f;l.W.scale.y=i===f&&i>0?.4:1;if(l.lint)l.lint.visible=i!==f});
    $('inside').textContent=inside?'Voir l\'immeuble':'Vue en coupe';mark();shade()}
-function frame(){if(tour>=0||visit>=0||body.classList.contains('intro')){shiftTo=[0,0];shift=[0,0];return}
-   const ph=innerWidth<=760;if(!sel){shiftTo=ph?[0,body.classList.contains('list')||view===1?$('dock').offsetHeight/2-30:20]:[body.classList.contains('list')||view===1?-Math.min(170,innerWidth*.14):0,0];return}
+function frame(){{const on=body.classList.contains('list');$('listB').textContent=on?'Fermer la liste':'Appartements';$('listB').setAttribute('aria-pressed',on)}const w=innerWidth,h=innerHeight,tall=h>w;
+   if(visit>=0){shiftTo=[0,0];shift=[0,0];return}
+   if(tour>=0||body.classList.contains('intro')){const it=tour<0;shiftTo=tall?[0,h*(it?.17:.1)]:[-w*(it?.15:.08),h*(it?.02:.05)];shift=[...shiftTo];return}
+   const ph=w<=760&&h>500;if(h<=500){shiftTo=sel?[w*.22,0]:body.classList.contains('list')?[-w*.18,0]:[0,view===1?40:10];return}
+   if(!sel){shiftTo=ph?[0,body.classList.contains('list')||view===1?$('dock').offsetHeight/2-30:20]:[body.classList.contains('list')||view===1?-Math.min(170,innerWidth*.14):0,0];return}
    shiftTo=ph?[0,$('card').offsetHeight/2-10]:[innerWidth>1000?0:120,0]}
 function select(id,go=true){leave();stopBuild();sel=id;inside=false;const u=units[id];body.classList.toggle('open',!!u);$('card').hidden=!u;cutaway();frame();setView(-1);
    try{history.replaceState(null,'',u?'#apt-'+id:'#')}catch(e){}
@@ -499,8 +553,9 @@ const LIEUX=[['Lycée El Kindi',31,-56,9],['Collège Al Irfane',28,-131,9],['Lib
 const dist=d=>Math.round(d/10)*10+' m',near=LIEUX.map(l=>[l[0],Math.hypot(l[1],l[2])]).concat(LOIN).sort((a,b)=>a[1]-b[1]);
 $('near').innerHTML='<h2>À proximité</h2><ul>'+near.map(l=>`<li><span>${l[0]}</span><b>${l[1]<25?'à côté':dist(l[1])}</b></li>`).join('')+'</ul><p class="note">Distances à vol d\'oiseau. Bâtiments voisins illustratifs. Fond de carte © contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>';
 $('tags').innerHTML=[['Votre immeuble',0,0,19],...LIEUX].map((l,i)=>`<span${i?'':' class="me"'}>${l[0]}</span>`).join('');
+const tagW=[];
 const TAGP=[[0,0,19],...LIEUX.map(l=>[l[1],l[3],l[2]])].map((p,i)=>i?V(...p):V(0,19,0)),tv=V(0,0,0);
-function tags(){const on=view===1&&!body.classList.contains('intro');$('tags').hidden=!on;if(!on)return;[...$('tags').children].forEach((e,i)=>{tv.copy(TAGP[i]).project(cam);const v=tv.z<1&&Math.abs(tv.x)<1.05&&Math.abs(tv.y)<1.05;e.style.visibility=v?'':'hidden';e.style.transform=`translate(${(tv.x+1)/2*innerWidth}px,${(1-tv.y)/2*innerHeight}px) translate(-50%,-100%)`})}
+function tags(){const on=view===1&&!body.classList.contains('intro');$('tags').hidden=!on;if(!on)return;[...$('tags').children].forEach((e,i)=>{tv.copy(TAGP[i]).project(cam);const z=parseFloat(getComputedStyle(e).zoom)||1,W=innerWidth/z,hw=(tagW[i]||=e.offsetWidth)/2,px=(tv.x+1)/2*W,py=(1-tv.y)/2*innerHeight/z,v=tv.z<1&&px>-10&&px<W+10&&py>(innerWidth<=760?96:80)&&py<innerHeight/z-30;e.style.visibility=v?'':'hidden';e.style.transform=`translate(${Math.min(W-hw-8,Math.max(hw+8,px))}px,${py}px) translate(-50%,-100%)`})}
 
 /* ───────── plan 2D ───────── */
 function plan(u){const t=u.t,y=v=>t.mir?m(v):v,xs=t.poly.map(p=>p[0]),ys=t.poly.map(p=>p[1]),x0=Math.min(...xs)-6,y0=Math.min(...ys)-6;
@@ -546,7 +601,10 @@ function drive(now){ // caméra de l'accueil et de la présentation
   if(body.classList.contains('intro')){const a=-.62+(calm?0:Math.sin((now-t0)/14000)*.28),w=widen(V(Math.sin(a)*52,25,-Math.cos(a)*52),V(0,7,0),.8);cam.position.copy(w);ctl.target.set(0,innerWidth<innerHeight?3:6,0);cam.lookAt(ctl.target);if(!calm||dirty)dirty=true;return true}
   if(tour<0||!cur)return false;if(!play)return true;held=now-t0;const d=SCENES[tour][2]*1000,k=Math.min(1,held/d),e=calm?1:k*k*(3-2*k)*.6+k*.4;
   cam.position.lerpVectors(cur[0],cur[2],e);ctl.target.lerpVectors(cur[1],cur[3],e);cam.lookAt(ctl.target);dirty=true;const b=$('bars').children[tour]?.firstChild;if(b)b.style.width=k*100+'%';if(k>=1&&!$('veil').classList.contains('on'))step(1);return true}
-$('listB').onclick=()=>{const on=!body.classList.contains('list');leave();if(sel)select(null);if(view===1)setView(0);body.classList.toggle('list',on);$('listB').setAttribute('aria-pressed',on);frame()};
+document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'Quitter le plein écran':'Plein écran');
+let sw=null;addEventListener('pointerdown',e=>{sw=tour>=0&&!e.target.closest('button')?[e.clientX,e.clientY]:null});
+addEventListener('pointerup',e=>{if(!sw||tour<0)return;const dx=e.clientX-sw[0],dy=e.clientY-sw[1];sw=null;if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))step(dx<0?1:-1)});
+$('listB').onclick=()=>{const on=!body.classList.contains('list');leave();if(sel)select(null);if(view===1)setView(0);body.classList.toggle('list',on);$('listB').setAttribute('aria-pressed',on);$('listB').textContent=on?'Fermer la liste':'Appartements';frame()};
 body.classList.toggle('noint',!INTERIEUR);
 $('rooms').onclick=e=>{const b=e.target.closest('button');if(b)see(+b.dataset.r)};
 $('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>{$('full').textContent='Indisponible ici'})};
@@ -588,7 +646,7 @@ function loop(now){requestAnimationFrame(loop);
 // occlusion ambiante quand l'image est fixe (ordinateur)
 let gt=null,idle=0;
 if(ren){ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;ren.shadowMap.autoUpdate=false;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=.92;
-  $('wait').remove();addEventListener('resize',size);
+  $('wait').remove();let land=innerWidth>innerHeight;addEventListener('resize',()=>{size();const l=innerWidth>innerHeight;tagW.length=0;if(l!==land){land=l;if(tour>=0)scene_(tour);else if(sel&&!inside&&visit<0)outside(units[sel]);else if(view>=0&&!body.classList.contains('intro'))setView(view)}});
   if(!phone){const rt=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4});gt=new EffectComposer(ren,rt);gt.addPass(new RenderPass(scene,cam));const ao=new GTAOPass(scene,cam,4,4);ao.updateGtaoMaterial({radius:1.6,distanceExponent:1.4,thickness:1.5,scale:1.25,samples:16});ao.blendIntensity=.85;gt.addPass(ao);gt.addPass(new OutputPass())}size();light();
   cam.position.set(-70,80,-110);ctl.target.set(0,4,0);
   const route=()=>{const h=+(location.hash.match(/^#apt-(\d+)$/)||[])[1];return units[h]?h:null};
