@@ -1,10 +1,16 @@
-# Immeuble R+3 en 3D
+# Immeuble R+3 en 3D : Ouislane, Meknès
 
-Visite 3D interactive d'un immeuble de 12 appartements (59 et 54 m²) avec commerces au rez-de-chaussée.
+Présentation 3D interactive d'un immeuble de 12 appartements (54 et 59 m²) avec commerces au rez-de-chaussée.
+
+- Présentation guidée de 10 scènes avec légendes
+- Exploration libre : quartier, façades, terrasse, jour et nuit
+- Fiche, plan, vue en coupe et visite des pièces pour chaque appartement
 
 ## Ouvrir
 
 Ouvrir `index.html` dans un navigateur récent. Une connexion internet est nécessaire (Three.js et la police sont chargés en ligne).
+
+Pendant la présentation : flèches gauche et droite pour changer de scène, espace pour la pause, Échap pour quitter.
 
 ## Mettre en ligne avec GitHub Pages
 
@@ -12,17 +18,20 @@ Settings → Pages → Source : *Deploy from a branch* → `main` / `/ (root)` �
 
 Lien direct vers un appartement : ajouter `#apt-201` à la fin de l'adresse.
 
-## Modifier les disponibilités
+## Personnaliser
 
-Dans `index.html`, chercher `DONNÉES À MODIFIER` et changer la ligne `STATUS` :
+Dans `index.html`, chercher `À PERSONNALISER` :
 
 ```js
-const STATUS={102:'vendu',203:'reserve',301:'vendu',304:'reserve'};
+const PROJET='Immeuble R+3',LIEU='Ouislane, Meknès',CONTACT='';
+const STATUS={};
 ```
 
-Valeurs possibles : `libre`, `reserve`, `vendu`. Un appartement absent de la liste est `libre`.
+- `CONTACT` : numéro de téléphone affiché sur l'écran d'accueil
+- `STATUS` : disponibilités réelles, par exemple `{102:'vendu',203:'reserve'}`. Vide : aucune mention.
 
 ## À savoir
 
-- Les disponibilités, les numéros d'appartement, le mobilier, les couleurs et le quartier sont des exemples.
-- Les hauteurs sont estimées à partir des façades (RDC 5 m, étages 3,20 m). Maquette non contractuelle.
+- Mobilier, couleurs, revêtements et bâtiments voisins sont illustratifs.
+- Les hauteurs sont estimées à partir des façades. Maquette non contractuelle.
+- Rues et îlots : © les contributeurs [OpenStreetMap](https://www.openstreetmap.org/copyright), licence ODbL.
