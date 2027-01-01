@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Démonstration Immeuble R+3</title>
+<meta name="claude:search" content="Page de démonstration d'un immeuble R+3 à Ouislane, Meknès : images réalistes de la rue du jour à la nuit, immeuble que l'on fait tourner du doigt, visites à 360° du salon, de la cuisine, de la chambre, de la salle de bains et de la terrasse. Real-estate showcase, virtual tour, property landing page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700&display=swap">
+<style>
+/* crème de façade, terre cuite du cadre, bleu du canapé ; les images font le reste */
+body{--bg:#f7f1e7;--ink:#26160f;--soft:#75564a;--clay:#a8533a;--blue:#23407c;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Alexandria,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,52px)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--blue)}
+.pad{padding-inline:max(5vw,20px,env(safe-area-inset-left),env(safe-area-inset-right))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#26160f;color:#fff}
+#hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%;will-change:opacity}
+#hero .t{position:absolute;left:0;right:0;bottom:0;padding-block:120px calc(26px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(24,13,8,.86),rgba(24,13,8,.42) 58%,rgba(24,13,8,0))}
+h1{font-size:clamp(44px,8vw,92px)}
+#hero p{font-size:clamp(18px,2vw,23px);margin-top:8px}
+.sun{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px 40px;margin-top:22px}
+.sun label{display:block;font-size:15px;max-width:440px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#bfe0f5,#ffd79a 45%,#e77b45 62%,#27305f)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#bfe0f5,#ffd79a 45%,#e77b45 62%,#27305f)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.ends{display:flex;justify-content:space-between;font-size:14px;margin-top:-6px}
+.go{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:14px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
+@media(max-width:700px){.sun{grid-template-columns:1fr;gap:14px}.go{justify-content:center}#hero img{object-position:42% 50%}}
+</style>
+<header id="hero">
+  <img src="img/jour.webp" alt="L'immeuble vu depuis la rue, en plein jour" fetchpriority="high">
+  <img src="img/couchant.webp" alt="" id="h1i" style="opacity:0">
+  <img src="img/nuit.webp" alt="" id="h2i" style="opacity:0">
+  <div class="t pad"><h1>Immeuble R+3</h1><p>Douze appartements à Ouislane, Meknès</p>
+    <div class="sun"><label for="heure">Faites passer la journée<input type="range" id="heure" min="0" max="100" value="0" aria-label="Moment de la journée, du jour à la nuit"><span class="ends"><span>Jour</span><span>Coucher du soleil</span><span>Nuit</span></span></label>
+    <a class="go" href="#visite">Entrer dans l'appartement</a></div></div>
+</header>
+
+<style>
+#visite{background:var(--blue);color:#fff;padding-block:clamp(40px,6vw,84px) 0}
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 48px;margin-bottom:26px}.intro p{max-width:46ch}
+#pano{position:relative;height:min(82svh,820px);background:#15264d;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#pano:active{cursor:grabbing}#pano canvas{width:100%;height:100%;display:block}
+#pano:fullscreen{height:100%}
+#rooms{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:safe center;gap:6px;overflow-x:auto;scrollbar-width:none;padding-inline:14px}
+#rooms button{flex:none;padding:0 18px;min-height:48px;border-radius:14px;background:#fffaf3;color:var(--ink);font-weight:500;font-size:15px}
+#rooms button[aria-pressed=true]{background:var(--clay);color:#fff}
+#cap{position:absolute;left:max(5vw,14px);top:16px;pointer-events:none;max-width:min(420px,calc(100% - 28px));background:#fffaf3;color:var(--ink);border-radius:16px;padding:12px 18px}#cap:empty,#cap b:empty{display:none}#cap b{display:block;font-size:clamp(22px,2.4vw,30px);line-height:1.15}#cap span{font-size:14px;color:var(--soft)}
+#full{position:absolute;right:max(5vw,20px);top:18px;background:#fffaf3;color:var(--ink);border-radius:14px;padding:0 16px;font-size:14px;font-weight:500}
+.hot{position:absolute;left:0;top:0;padding:0 16px;border-radius:22px;background:rgba(255,250,243,.94);color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap}
+.hot::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;background:#fffaf3}
+#load{position:absolute;left:0;bottom:0;height:4px;width:0;background:#fff;transition:width .2s}
+#veil{position:absolute;inset:0;background:#15264d;opacity:0;transition:opacity .28s;pointer-events:none}#veil.on{opacity:1}
+@media(max-width:700px){#rooms{justify-content:start}#rooms button{padding:0 15px}#pano{height:78svh}#full{display:none}}
+</style>
+<section id="visite">
+  <div class="pad intro"><h2>Entrez, regardez autour de vous</h2><p>L'appartement 201, 59 m² au deuxième étage. Glissez pour tourner la tête, touchez une pièce pour y entrer.</p></div>
+  <div id="pano" tabindex="0" role="application" aria-label="Visite à 360 degrés. Glissez ou utilisez les flèches pour tourner.">
+    <canvas id="gl"></canvas><div id="hots"></div><div id="veil"></div><div id="cap"></div><button id="full">Plein écran</button><div id="rooms"></div><div id="load"></div>
+  </div>
+</section>
+
+<style>
+#tour{background:var(--bg);padding-block:clamp(44px,7vw,96px)}
+#orb{position:relative;margin-top:28px;aspect-ratio:16/9;max-height:84svh;width:100%;background:#d9cdbb;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+#orb canvas{width:100%;height:100%;display:block}
+#orb p{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#fffaf3;border-radius:14px;padding:10px 18px;font-size:15px;font-weight:500;white-space:nowrap;transition:opacity .4s}
+#orb.used p{opacity:0}
+@media(max-width:700px){#orb{aspect-ratio:1/1}}
+</style>
+<section id="tour">
+  <div class="pad intro" style="margin:0"><h2>Faites-en le tour</h2><p>Trois étages d'appartements au-dessus des commerces, avec deux façades : une sur chaque rue.</p></div>
+  <div id="orb" tabindex="0" role="application" aria-label="Immeuble à faire tourner. Glissez ou utilisez les flèches."><canvas id="oc"></canvas><p>Glissez pour tourner</p></div>
+</section>
+
+<style>
+#apt{background:#efe3d2;padding-block:clamp(44px,7vw,96px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin-top:32px}
+.two svg{display:block;width:100%;height:auto;max-height:560px}
+.two h3{font-size:44px;line-height:1;font-weight:700}.two h3+p{margin:6px 0 20px;color:var(--soft)}
+#near{background:var(--clay);color:#fff;padding-block:clamp(44px,7vw,88px)}
+#near ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px}
+#near li{display:grid;grid-template-columns:minmax(0,210px) 1fr;gap:16px;align-items:center}
+#near i{display:flex;align-items:center;gap:12px;font-style:normal;font-weight:700;white-space:nowrap}#near i::before{content:"";height:14px;border-radius:7px;background:#ffe3cf;width:var(--w)}
+footer{background:#26160f;color:#f3e6d8;padding-block:clamp(44px,7vw,88px) calc(40px + env(safe-area-inset-bottom))}
+footer .go{margin-top:22px}footer small{display:block;margin-top:40px;font-size:13px;line-height:1.6;max-width:92ch;color:#cbb5a4}footer a{color:inherit}footer .go{color:var(--ink)}
+@media(max-width:700px){.two{grid-template-columns:1fr}#near li{grid-template-columns:1fr;gap:4px}}
+</style>
+<section id="apt"><div class="pad"><h2>Deux plans, deux chambres chacun</h2><div class="two" id="plans"></div></div></section>
+<section id="near"><div class="pad"><h2>Le lycée en face, le jardin à 100 mètres</h2><ul id="nl"></ul></div></section>
+<footer><div class="pad"><h2>Votre futur chez-vous à Ouislane</h2><a class="go" href="#visite">Revoir la visite</a>
+<small>Images de synthèse non contractuelles. Le mobilier, les couleurs, les matériaux, l'aménagement de la terrasse et les bâtiments voisins sont illustratifs. Distances à vol d'oiseau. Plan du quartier © les contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. <span id="cred"></span></small></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ── jour → nuit ── */
+const hr=$('heure');let touched=false;
+const light=v=>{const a=Math.min(1,v/52),b=Math.max(0,(v-52)/48);$('h1i').style.opacity=a;$('h2i').style.opacity=b};
+hr.addEventListener('input',()=>{touched=true;light(+hr.value)});
+if(!calm)addEventListener('load',()=>setTimeout(()=>{const t0=performance.now(),run=t=>{if(touched)return;const k=Math.min(1,(t-t0)/7000),v=100*Math.sin(k*Math.PI)**2;hr.value=v;light(v);if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)},900));
+
+/* ── visite 360° : une image, un calcul par pixel, aucun modèle 3D ── */
+const ROOMS={ // yaw 0 = vers la rue, positif = vers la droite
+ salon:{n:'Salon',d:'Séjour et coin repas, 2,70 m de large',y:-.02,p:-.16,h:[['Cuisine','cuisine',-1.62,-.08],['Chambre','chambre',-2.75,-.05],['Salle de bains','sdb',-2.96,-.03]]},
+ cuisine:{n:'Cuisine',d:'1,77 × 4,76 m, avec sa propre fenêtre',y:-.35,p:-.1,h:[['Salon','salon',2.5,-.05]]},
+ chambre:{n:'Chambre',d:'3,07 × 3,00 m, avec accès au balcon',y:-.8,p:-.2,h:[['Salon','salon',1.52,-.05]]},
+ sdb:{n:'Salle de bains',d:'Douche à l\'italienne, 1,37 × 2,25 m',y:1.95,p:-.28,h:[['Salon','salon',.05,-.05]]},
+ terrasse:{n:'Terrasse',d:'Le toit au coucher du soleil, aménagement suggéré',y:2.75,p:-.12,h:[['Redescendre au salon','salon',-.0,-.25]]}};
+const box=$('pano'),cv=$('gl'),gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
+let cur='',yaw=0,pit=0,vy=0,vp=0,fov=1.25,dirty=true,seen=false,auto=!calm,drag=null,U={},tex={};
+if(gl){
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},P=gl.createProgram();
+ gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}'));
+ gl.attachShader(P,sh(gl.FRAGMENT_SHADER,'precision highp float;varying vec2 v;uniform sampler2D t;uniform vec4 c;uniform float f,r;void main(){vec3 d=normalize(vec3(v.x*f*r,v.y*f,1.));d=vec3(d.x,d.y*c.z+d.z*c.w,-d.y*c.w+d.z*c.z);d=vec3(d.x*c.x+d.z*c.y,d.y,-d.x*c.y+d.z*c.x);gl_FragColor=texture2D(t,vec2(.5+atan(d.x,d.z)*.15915494,.5-asin(clamp(d.y,-1.,1.))*.31830989));}'));
+ gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);gl.useProgram(P);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ for(const k of['c','f','r'])U[k]=gl.getUniformLocation(P,k);
+}
+const wait={};
+const fetchImg=k=>wait[k]||(wait[k]=new Promise((ok,no)=>{const i=new Image;i.decoding='async';i.onload=()=>(i.decode?i.decode():Promise.resolve()).then(()=>ok(i),()=>ok(i));i.onerror=()=>{delete wait[k];no()};i.src='img/360-'+k+'.webp'}));
+const upload=(k,i)=>{if(tex[k])return;const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE);let s=i;if(i.naturalWidth>mx){s=document.createElement('canvas');s.width=mx;s.height=mx/2;s.getContext('2d').drawImage(i,0,0,mx,mx/2)}
+ const t=tex[k]=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[a,b]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s)};
+let job=0;
+async function enter(k,lookBack){if(k===cur)return;const me=++job,R=ROOMS[k];[...$('rooms').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));{const b=$('rooms').querySelector(`[data-k=${k}]`),q=$('rooms');q.scrollTo({left:b.offsetLeft-(q.clientWidth-b.offsetWidth)/2,behavior:calm?'auto':'smooth'})}$('veil').classList.add('on');$('load').style.width='40%';
+ try{const[i]=await Promise.all([fetchImg(k),new Promise(r=>setTimeout(r,cur&&!calm?280:0))]);if(me!==job)return;upload(k,i)}catch(e){if(me===job){$('cap').innerHTML='<b>Image indisponible</b><span>Vérifiez la connexion, puis touchez la pièce à nouveau.</span>';$('load').style.width='0'}return}
+ cur=k;yaw=R.y;pit=R.p;vy=vp=0;fov=box.clientWidth<box.clientHeight?1.62:1.52;$('cap').innerHTML='<b></b><span></span>';$('cap').firstChild.textContent=R.n;$('cap').lastChild.textContent=R.d;
+ $('hots').innerHTML=R.h.map(h=>`<button class="hot" data-k="${h[1]}">${h[0]}</button>`).join('');dirty=true;$('veil').classList.remove('on');$('load').style.width='0';
+ for(const q of Object.keys(ROOMS))if(tex[q]&&q!==k&&Object.keys(tex).length>3){gl.deleteTexture(tex[q]);delete tex[q]}
+ for(const h of R.h)fetchImg(h[1]).catch(()=>{})}
+$('rooms').innerHTML=Object.entries(ROOMS).map(([k,r])=>`<button data-k="${k}" aria-pressed="false">${r.n}</button>`).join('');
+const goto_=e=>{const b=e.target.closest('button');if(b){auto=false;enter(b.dataset.k)}};$('rooms').onclick=goto_;$('hots').onclick=goto_;
+const fit=()=>{const d=Math.min(devicePixelRatio||1,1.75);cv.width=Math.round(box.clientWidth*d);cv.height=Math.round(box.clientHeight*d);gl&&gl.viewport(0,0,cv.width,cv.height);dirty=true};
+new ResizeObserver(fit).observe(box);
+function paint(){const r=cv.width/cv.height,f=Math.tan(fov/2)/Math.max(1,r/2.1);gl.bindTexture(gl.TEXTURE_2D,tex[cur]);gl.uniform4f(U.c,Math.cos(yaw),Math.sin(yaw),Math.cos(pit),Math.sin(pit));gl.uniform1f(U.f,f);gl.uniform1f(U.r,r);gl.drawArrays(gl.TRIANGLES,0,3);
+ const W=box.clientWidth,H=box.clientHeight,hs=$('hots').children;ROOMS[cur].h.forEach((h,i)=>{const a=h[2]-yaw,cp=Math.cos(h[3]),x=Math.sin(a)*cp,z0=Math.cos(a)*cp,y0=Math.sin(h[3]),y=y0*Math.cos(pit)-z0*Math.sin(pit),z=y0*Math.sin(pit)+z0*Math.cos(pit),e=hs[i];if(!e)return;const on=z>.15,px=(x/z/(f*r)+1)/2*W,py=(1-y/z/f)/2*H;e.style.visibility=on&&px>-60&&px<W+60?'':'hidden';e.style.transform=`translate(${px}px,${py}px) translate(-50%,-100%)`})}
+box.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;auto=false;drag=[e.clientX,e.clientY,e.pointerId];vy=vp=0;box.setPointerCapture(e.pointerId)});
+box.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag[2])return;const k=fov/box.clientHeight,dx=(e.clientX-drag[0])*k,dy=(e.clientY-drag[1])*k;drag[0]=e.clientX;drag[1]=e.clientY;yaw-=dx;pit=Math.max(-1.1,Math.min(1.1,pit+dy));vy=vy*.6-dx*.4;vp=vp*.6+dy*.4;dirty=true});
+for(const t of['pointerup','pointercancel'])box.addEventListener(t,()=>drag=null);
+box.addEventListener('wheel',e=>{if(!e.ctrlKey&&!document.fullscreenElement)return;e.preventDefault();fov=Math.max(.7,Math.min(1.7,fov+e.deltaY*.001));dirty=true},{passive:false});
+box.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(!d||e.target!==box)return;e.preventDefault();auto=false;yaw+=d[0];pit=Math.max(-1.1,Math.min(1.1,pit+d[1]));dirty=true});
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():box.requestFullscreen?.();p?.catch?.(()=>{$('full').textContent='Indisponible ici'})};
+document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'Quitter':'Plein écran');
+
+/* ── tour extérieur : 48 images, seules les voisines restent en mémoire ── */
+const N=48,oc=$('oc'),ox=oc.getContext('2d',{alpha:false}),orb=$('orb');let pos=2,oph=0,ov=0,od=null,oseen=false,oauto=!calm,fr=Array(N).fill(null),last=-1;
+const src=i=>'img/tour-'+String(i).padStart(2,'0')+'.webp',need=i=>{i=(i%N+N)%N;if(!fr[i]){const m=new Image;m.decoding='async';m.onload=()=>{(m.decode?m.decode():Promise.resolve()).catch(()=>{}).then(()=>{m.ok=true;last=-1})};m.src=src(i);fr[i]=m}return fr[i]};
+let all=false;const preload=()=>{if(all)return;all=true;let i=0;const nx=()=>{while(i<N&&fr[(i*5+2)%N])i++;if(i>=N)return;const m=need(i*5+2);const d=()=>{i++;nx()};m.addEventListener('load',d,{once:true});m.addEventListener('error',d,{once:true})};for(let k=0;k<3;k++)nx()};
+const ofit=()=>{const d=Math.min(devicePixelRatio||1,1.5);oc.width=Math.round(orb.clientWidth*d);oc.height=Math.round(orb.clientHeight*d);last=-1};new ResizeObserver(ofit).observe(orb);
+function odraw(){const p=(pos%N+N)%N,a=Math.round(p)%N;let m=need(a);if(!m.ok){for(let k=1;k<6&&!m.ok;k++)for(const q of[a+k,a-k]){const z=fr[(q%N+N)%N];if(z&&z.ok){m=z;break}}}if(!m.ok)return;const id=m.src;if(id===last)return;last=id;const W=oc.width,H=oc.height,s=Math.max(W/m.naturalWidth,H/m.naturalHeight),w=m.naturalWidth*s,h=m.naturalHeight*s;ox.drawImage(m,(W-w)/2,(H-h)/2,w,h)}
+orb.addEventListener('pointerdown',e=>{oauto=false;orb.classList.add('used');od=[e.clientX,e.pointerId];ov=0;orb.setPointerCapture(e.pointerId)});
+orb.addEventListener('pointermove',e=>{if(!od||e.pointerId!==od[1])return;const d=(e.clientX-od[0])*N/Math.max(520,orb.clientWidth*.9);od[0]=e.clientX;pos+=d;ov=ov*.6+d*.4});
+for(const t of['pointerup','pointercancel'])orb.addEventListener(t,()=>od=null);
+orb.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();oauto=false;orb.classList.add('used');pos+=d}});
+
+/* ── une seule boucle, arrêtée hors écran ── */
+let raf=0,tl=0;const wake=()=>{if(!raf&&(seen||oseen)){tl=performance.now();raf=requestAnimationFrame(loop)}};
+function loop(t){const dt=Math.min(50,t-tl)/16.7;tl=t;raf=0;
+ if(seen&&gl&&cur){if(!drag&&(Math.abs(vy)+Math.abs(vp)>.0002)){yaw+=vy*dt;pit=Math.max(-1.1,Math.min(1.1,pit+vp*dt));const k=Math.pow(.93,dt);vy*=k;vp*=k;dirty=true}if(auto){yaw+=.0011*dt;dirty=true}if(dirty&&tex[cur]){dirty=false;paint()}}
+ if(oseen){if(!od){pos+=ov*dt;ov*=Math.pow(.92,dt);if(oauto)pos=2+5*Math.sin(oph+=.0065*dt)}odraw()}
+ if(seen||oseen)raf=requestAnimationFrame(loop)}
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!cur&&gl)enter('salon');dirty=true;wake()},{rootMargin:'250px'}).observe(box);
+new IntersectionObserver(e=>{oseen=e[0].isIntersecting;if(oseen)preload();wake()},{rootMargin:'400px'}).observe(orb);
+if(!gl)box.innerHTML='<img src="img/360-salon.webp" alt="Le salon" style="width:100%;height:100%;object-fit:cover">';
+
+/* ── plans ── */
+const RM={59:[['Cuisine',164,170,261,430,'t','1,77 × 4,76'],['Salon',267,170,415,658,'s','2,70 de large'],['Chambre',93,436,261,601,'w','3,07 × 3,00'],['',93,318,158,436,'w'],['Chambre',93,609,261,763,'w','3,07 × 2,80'],['SDB',267,666,341,790,'t'],['Balcon',93,230,158,310,'b']],
+ 54:[['Salon',423,170,582,439,'s','2,90 × 4,91'],['',423,439,637,494,'s'],['',423,494,478,681,'s'],['Cuisine',483,499,582,681,'t','1,80 × 3,30'],['Chambre',587,233,733,414,'w','2,70 × 3,40'],['Chambre',587,499,733,681,'w','2,70 × 3,30'],['',587,414,637,439,'s'],['SDB',642,420,733,494,'t'],['Balcon',587,160,733,222,'b','2,70 × 1,20']]},
+WL={59:[[158,170,164,436],[261,170,267,382],[158,430,267,436],[261,436,267,551],[93,601,267,609],[261,658,267,795],[93,763,267,768],[310,658,341,666],[267,790,341,796],[341,617,350,796],[341,617,360,626],[415,170,423,626]],54:[[582,170,587,390],[637,414,733,420],[637,414,642,450],[478,494,587,499],[637,494,733,499],[478,548,483,681],[582,499,587,681],[415,681,733,686]]},
+PO={59:[[158,156],[419,156],[419,622],[345,622],[345,795],[264,795],[264,765],[85,765],[85,222],[158,222]],54:[[419,156],[742,156],[742,684],[419,684]]},FC={t:'#d8e2e0',s:'#f8ecdb',w:'#dcae80',b:'#e9c3ad'};
+$('plans').innerHTML=[[59,'Six appartements, deux par étage'],[54,'Six appartements, deux par étage']].map(([k,t])=>{const xs=PO[k].map(p=>p[0]),ys=PO[k].map(p=>p[1]),x0=Math.min(...xs)-6,y0=Math.min(...ys)-6,R=(a,f)=>`<rect x="${a[0]}" y="${a[1]}" width="${a[2]-a[0]}" height="${a[3]-a[1]}" fill="${f}"/>`;
+ return`<div><h3>${k} m²</h3><p>${t}</p><svg viewBox="${x0} ${y0} ${Math.max(...xs)-x0+6} ${Math.max(...ys)-y0+6}" role="img" aria-label="Plan de l'appartement de ${k} mètres carrés"><polygon points="${PO[k].join(' ')}" fill="#fffaf3" stroke="#26160f" stroke-width="7" stroke-linejoin="round"/>${RM[k].map(r=>R(r.slice(1,5),FC[r[5]])).join('')}${WL[k].map(w=>R(w,'#26160f')).join('')}${RM[k].filter(r=>r[0]).map(r=>{const x=(r[1]+r[3])/2,y=(r[2]+r[4])/2,s=r[3]-r[1]<80?15:19;return`<text x="${x}" y="${y+(r[6]?-2:6)}" font-size="${s}" font-weight="700" text-anchor="middle" fill="#26160f">${r[0]}</text>${r[6]?`<text x="${x}" y="${y+18}" font-size="${s-3}" text-anchor="middle" fill="#26160f">${r[6]}</text>`:''}`}).join('')}</svg></div>`}).join('');
+/* ── proximité ── */
+$('nl').innerHTML=[['Librairie',15,'à côté'],['Lycée El Kindi',60],['Parapharmacie',60],['Jardin public',100],['Pharmacie Al Mahaj',110],['Arrêt de bus',130],['Collège Al Irfane',130],['Mosquée Riad Ouislane',440],['Marjane, en chantier',510]].map(([n,d,t])=>`<li><span>${n}</span><i style="--w:${d/510*72}%">${t||d+' m'}</i></li>`).join('');
+$('cred').innerHTML='Modèles 3D de mobilier adaptés : Wayfair, LLC (canapé, pouf, plat) et Darmstadt Graphics Group GmbH (plantes, canapé de terrasse), licence <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ; fauteuils, vase et tasse en CC0.';
+}
+</script>
+</body>
+</html>
